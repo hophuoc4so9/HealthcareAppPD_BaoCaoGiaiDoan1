@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/navigation_home">
+
+    <fragment
+        android:id="@+id/navigation_home"
+        android:name="HomeFragment"
+        android:label="@string/title_home"
+        tools:layout="@layout/fragment_home" >
+
+        <action
+            android:id="@+id/action_home_to_docter"
+            app:destination="@id/navigation_docter" />
+        <action
+            android:id="@+id/action_home_to_map"
+            app:destination="@id/navigation_map" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_profile"
+        android:name="com.example.healthcareapppd.presentation.ui.user.ProfileFragment"
+        android:label="@string/title_profile"
+        tools:layout="@layout/fragment_profile" />
+
+    <fragment
+        android:id="@+id/navigation_notification"
+        android:name="com.example.healthcareapppd.presentation.ui.user.reminder.ReminderListFragment"
+        android:label="@string/title_notifications"
+        tools:layout="@layout/reminder_fragment_item_list" />
+
+    <fragment
+        android:id="@+id/navigation_reports"
+        android:name="com.example.healthcareapppd.presentation.ui.user.Report.ReportFragment"
+        android:label="@string/title_report"
+        tools:layout="@layout/fragment_report">
+
+        <action
+            android:id="@+id/action_reportFragment_to_bmiCalculatorFragment"
+            app:destination="@id/bmiCalculatorFragment" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/bmiCalculatorFragment"
+        android:name="com.example.healthcareapppd.presentation.ui.user.bmi.BmiCalculatorFragment"
+        android:label="BMI Calculator"
+        tools:layout="@layout/fragment_bmi_calculator" />
+
+    <fragment
+        android:id="@+id/navigation_docter"
+        android:name="com.example.healthcareapppd.presentation.ui.user.Docter.DocterFragment"
+        android:label="Doctor"
+        tools:layout="@layout/docter_ffragment_item_list" >
+
+        <action
+            android:id="@+id/action_docter_to_home"
+            app:destination="@id/navigation_home" />
+        <action
+            android:id="@+id/action_docter_to_detail"
+            app:destination="@id/navigation_docter_detail" />
+    </fragment>
+
+
+
+    <fragment
+        android:id="@+id/navigation_docter_detail"
+        android:name="com.example.healthcareapppd.presentation.ui.user.Docter.DetailDocterFragment"
+        android:label="Doctor Detail"
+        tools:layout="@layout/fragment_detail_docter" >
+
+        <argument
+            android:name="doctor"
+            app:argType="java.io.Serializable" />
+
+    </fragment>
+
+
+    <fragment
+        android:id="@+id/navigation_messageListFragment"
+        android:name="com.example.healthcareapppd.presentation.ui.chat.MessageListFragment"
+        android:label="Danh sách tin nhắn"
+        tools:layout="@layout/fragment_message_list">
+        <action
+            android:id="@+id/action_messageList_to_chat"
+            app:destination="@id/chatFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/chatFragment"
+        android:name="com.example.healthcareapppd.presentation.ui.chat.ChatFragment"
+        android:label="Chat"
+        tools:layout="@layout/fragment_chat" />
+
+    <fragment
+        android:id="@+id/navigation_map"
+        android:name="com.example.healthcareapppd.presentation.ui.map.MapFragment"
+        android:label="Map"
+        tools:layout="@layout/fragment_map" />
+
+</navigation>
